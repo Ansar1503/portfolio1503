@@ -44,7 +44,7 @@ export default function Hero() {
 
             <Button asChild variant="outline" size="lg" className="rounded-full">
               <a
-                href="/resume.pdf" 
+                href="../public/MuhammedAnsarMA.pdf" 
                 target="_blank"
                 rel="noopener noreferrer"
               >

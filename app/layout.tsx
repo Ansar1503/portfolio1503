@@ -1,14 +1,17 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Analytics } from "@/components/analytics"
-import ClientLayout from "./client"
-import { Suspense } from "react"
+import Header from "@/components/header"
+import Footer from "@/components/footer"
+import "./globals.css"
+import "./editor.css"
 
 const title = "Muhammed Ansar | Junior Full-Stack Developer"
 const description = "MERN and TypeScript projects by Muhammed Ansar, including Justice Hub, a lawyer booking platform, and Ligua, a real-time transcription app."
 const site = "https://portfolio1503.vercel.app"
 
 export const metadata: Metadata = {
+  manifest: "/manifest.json",
   metadataBase: new URL(site),
   title,
   description,
@@ -24,14 +27,14 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <>
-      <Suspense>
-        <ClientLayout>{children}</ClientLayout>
-      </Suspense>
-      <Analytics />
-    </>
+    <html lang="en" className="dark">
+      <body>
+        <a className="skip-link" href="#main">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <Analytics />
+      </body>
+    </html>
   )
 }
-
-
-import './globals.css'

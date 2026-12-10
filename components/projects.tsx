@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
 
 const projects = [
   {
@@ -51,29 +50,29 @@ const projects = [
   },
 ]
 
+const waveform = [8, 16, 28, 12, 38, 18, 52, 26, 11, 42, 68, 33, 18, 50, 30, 12, 24, 54, 36, 16, 28, 10]
+
 export default function Projects() {
   return (
-    <section id="projects" className="container mx-auto max-w-6xl px-4 py-20">
-      <h2 className="mb-10 text-3xl font-bold tracking-tight sm:text-5xl">Selected projects</h2>
-      <div className="grid gap-5 md:grid-cols-2">
-        {projects.map((project, index) => (
-          <Card key={project.name} className={index === 0 ? "border-primary/50 bg-primary/5 md:col-span-2" : ""}>
-            <CardContent className="flex h-full flex-col items-start gap-3 p-6 md:p-8">
-              <p className="text-sm text-muted-foreground">{project.purpose}</p>
-              <h3 className="text-2xl font-bold">{project.name}</h3>
-              <p className="max-w-3xl leading-relaxed">{project.description}</p>
-              <p className="mb-3 text-sm text-muted-foreground">{project.stack}</p>
-              <div className="mt-auto flex flex-wrap gap-5">
-                {project.links.map(link => (
-                  <a key={link.href} href={link.href} aria-label={project.name + " " + link.label}
-                     target="_blank" rel="noopener noreferrer"
-                     className="inline-flex items-center gap-1 font-medium underline underline-offset-4">
-                    {link.label}<ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                ))}
+    <section id="projects" className="work-section">
+      <h2 className="section-title">Selected projects</h2>
+      <div className="project-grid">
+        {projects.map((project, i) => (
+          <article className="work-card" key={project.name}>
+            {i < 3 && <div aria-hidden="true" className={["cover legal-cover", "cover audio-cover", "cover bag-cover"][i]}>
+              {i === 1 && waveform.map((height, j) => <i key={j} style={{ height }} />)}
+            </div>}
+            <div className="work-details">
+              <h3>{project.name}</h3>
+              <p>{project.purpose}</p>
+              <details><summary>Implementation details</summary><p>{project.description}</p></details>
+              <p className="tech-list">{project.stack}</p>
+              <div className="work-links">
+                {project.links.map(link => <a key={link.href} href={link.href} aria-label={project.name + " " + link.label}
+                  target="_blank" rel="noopener noreferrer">{link.label}<ArrowUpRight size={14} /></a>)}
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </article>
         ))}
       </div>
     </section>

@@ -1,76 +1,23 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { GraduationCap } from "lucide-react";
+const entries = [
+  ["December 2026", "OCI AI Foundations Associate", "Oracle"],
+  ["January 2026", "Full-Stack Web Development (MERN) Training", "Brototype, Cochin"],
+  ["November 2025", "Next.js App Router Fundamentals", "Vercel"],
+  ["2018–2021", "B.Com in Computer Applications", "MES College Kunnukara, Mahatma Gandhi University"],
+]
 
 export default function Education() {
   return (
-    <section id="education" className="py-20">
-      <div className="container px-4 md:px-6 mx-auto">
-        <div className="space-y-12">
-          <div className="space-y-4 text-center">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-              Education
-            </h2>
-            <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              My academic background and professional training
-            </p>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-6">
-            {/* Brototype */}
-            <Card className="overflow-hidden">
-              <CardContent className="p-0">
-                <div className="bg-primary/10 p-6 flex items-center gap-4">
-                  <div className="bg-primary/20 p-3 rounded-full">
-                    <GraduationCap className="h-8 w-8 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold">Brototype, Cochin</h3>
-                    <p className="text-muted-foreground">
-                      Full Stack Web Development Trainee (2024 – Present)
-                    </p>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <p className="text-muted-foreground">
-                    Hands-on training in MERN stack development with a strong
-                    focus on scalable system design, RESTful APIs, clean
-                    architecture, and secure authentication mechanisms through
-                    real-world projects.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* MG University */}
-            <Card className="overflow-hidden">
-              <CardContent className="p-0">
-                <div className="bg-primary/10 p-6 flex items-center gap-4">
-                  <div className="bg-primary/20 p-3 rounded-full">
-                    <GraduationCap className="h-8 w-8 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold">
-                      Mahatma Gandhi University
-                    </h3>
-                    <p className="text-muted-foreground">
-                      Bachelor of Commerce (B.Com) in Computer Application (2018
-                      – 2021)
-                    </p>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <p className="text-muted-foreground">
-                    Completed undergraduate studies with a blend of commerce and
-                    computer applications, gaining foundational knowledge in
-                    programming concepts, databases, and business-oriented
-                    systems.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </div>
+    <section id="education" className="container mx-auto max-w-4xl px-4 py-20">
+      <h2 className="mb-8 text-3xl font-bold tracking-tight sm:text-5xl">Education and credentials</h2>
+      <ul className="divide-y border-y">
+        {entries.map(([date, title, provider]) => (
+          <li key={title} className="grid gap-1 py-5 sm:grid-cols-[10rem_1fr]">
+            <span className="text-sm text-muted-foreground">{date}</span>
+            <div><h3 className="font-semibold">{title}</h3><p className="text-muted-foreground">{provider}</p></div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6">I’ve also solved over 200 data structures and algorithms problems on LeetCode.</p>
     </section>
-  );
+  )
 }

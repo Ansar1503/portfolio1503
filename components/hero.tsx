@@ -1,7 +1,5 @@
-"use client"
-
 import { Button } from "@/components/ui/button"
-import { ArrowUpCircle, Download, Github, Linkedin, Mail } from "lucide-react"
+import { Download, Github, Linkedin, Mail } from "lucide-react"
 import Link from "next/link"
 
 export default function Hero() {
@@ -18,35 +16,27 @@ export default function Hero() {
             </h1>
 
             <p className="mx-auto max-w-[700px] text-xl text-muted-foreground md:text-2xl">
-              <span className="js-only">
-                <span>MERN Stack & Full Stack Developer</span>
-              </span>
-              <noscript>
-                <span>
-                  MERN Stack Developer | Full Stack Web Developer
-                </span>
-              </noscript>
+              Junior Full-Stack Developer · MERN &amp; TypeScript
             </p>
           </div>
 
           <div className="max-w-[720px] text-muted-foreground">
             <p className="text-lg">
-              I build scalable, secure, and high-performance web applications
-              using modern JavaScript technologies, clean architecture
-              principles, and production-ready best practices.
+              I build booking and e-commerce apps in Kerala. My recent work
+              includes keeping lawyer appointments from being booked twice and
+              showing live transcripts while someone speaks.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-6">
             <Button asChild size="lg" className="rounded-full">
-              <Link href="#contact">Get In Touch</Link>
+              <Link href="#projects">View my projects</Link>
             </Button>
 
             <Button asChild variant="outline" size="lg" className="rounded-full">
               <a
-                href="/MuhammedAnsarMA.pdf" 
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/MuhammedAnsarMA.pdf"
+                download
               >
                 <Download className="mr-2 h-4 w-4" />
                 Download Resume
@@ -86,17 +76,6 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 hidden md:block js-only">
-          <Link
-            href="#"
-            onClick={(e) => {
-              e.preventDefault()
-              window.scrollTo({ top: 0, behavior: "smooth" })
-            }}
-          >
-            <ArrowUpCircle className="h-10 w-10 text-primary animate-bounce" />
-          </Link>
-        </div>
       </div>
     </section>
   )

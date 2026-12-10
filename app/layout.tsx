@@ -4,59 +4,18 @@ import { Analytics } from "@/components/analytics"
 import ClientLayout from "./client"
 import { Suspense } from "react"
 
+const title = "Muhammed Ansar | Junior Full-Stack Developer"
+const description = "MERN and TypeScript projects by Muhammed Ansar, including Justice Hub, a lawyer booking platform, and Ligua, a real-time transcription app."
+const site = "https://portfolio1503.vercel.app"
+
 export const metadata: Metadata = {
-  title: "Muhammed Ansar | Senior Software Engineer",
-  description:
-    "Portfolio of Muhammed Ansar, a Senior Software Engineer specializing in JavaScript, TypeScript, React.js, Node.js, Laravel, and AWS.",
-  keywords: [
-    "Muhammed Ansar",
-    "Software Engineer",
-    "Full Stack Developer",
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Node.js",
-    "AWS",
-  ],
+  metadataBase: new URL(site),
+  title,
+  description,
   authors: [{ name: "Muhammed Ansar" }],
-  creator: "Muhammed Ansar",
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/svg+xml" },
-    ],
-    apple: [{ url: "/apple-touch-icon.png" }],
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://nihalmaskey.com",
-    title: "Muhammed Ansar | Senior Software Engineer",
-    description:
-      "Portfolio of Muhammed Ansar, a Senior Software Engineer specializing in JavaScript, TypeScript, React.js, Node.js, Laravel, and AWS.",
-    siteName: "Muhammed Ansar Portfolio",
-    images: [
-      {
-        url: "/favicon.png",
-        width: 512,
-        height: 512,
-        alt: "Muhammed Ansar Logo",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Muhammed Ansar | Senior Software Engineer",
-    description:
-      "Portfolio of Muhammed Ansar, a Senior Software Engineer specializing in JavaScript, TypeScript, React.js, Node.js, Laravel, and AWS.",
-    creator: "@maskeynihal",
-    images: ["/favicon.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-    generator: 'v0.app'
+  icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
+  openGraph: { type: "website", title, description, url: site, images: ["/favicon.png"] },
+  twitter: { card: "summary", title, description, images: ["/favicon.png"] },
 }
 
 export default function RootLayout({

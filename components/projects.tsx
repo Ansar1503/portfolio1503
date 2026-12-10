@@ -1,132 +1,81 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ExternalLink, Github } from "lucide-react";
-import Link from "next/link";
-import OpenSource from "./open-source";
+import { ArrowUpRight } from "lucide-react"
+import { Card, CardContent } from "@/components/ui/card"
+
+const projects = [
+  {
+    name: "Justice Hub",
+    purpose: "Legal consultation booking",
+    description: "Clients can find a lawyer, book an appointment and join a video consultation. I used a Redis lock during checkout, then a MongoDB transaction and unique index to prevent two clients from booking the same slot.",
+    stack: "React · TypeScript · MongoDB · Redis · Stripe · Socket.IO",
+    links: [
+      { label: "Backend code", href: "https://github.com/Ansar1503/Justice-Hub-Server" },
+      { label: "Live demo", href: "https://justiceui2.vercel.app/" },
+    ],
+  },
+  {
+    name: "Ligua",
+    purpose: "Multilingual speech-to-text",
+    description: "Ligua shows words as someone speaks. I streamed microphone audio over Socket.IO to the Gemini Live API and kept interim text separate so revisions don’t duplicate the final transcript.",
+    stack: "Socket.IO · Gemini Live API",
+    links: [
+      { label: "Live demo", href: "https://ligua-trascription.onrender.com/" },
+      { label: "Source code", href: "https://github.com/Ansar1503/Ligua" },
+    ],
+  },
+  {
+    name: "Bagify",
+    purpose: "Bag storefront and order management",
+    description: "Customers can save bags, check out with Razorpay and manage orders. I reserved stock for a limited time during payment retries so customers could finish checkout.",
+    stack: "MERN · Razorpay · AWS EC2 · Amazon S3",
+    links: [
+      { label: "Live demo", href: "https://bagify.webhop.me/" },
+      { label: "Source code", href: "https://github.com/Ansar1503/Bagify" },
+    ],
+  },
+  {
+    name: "Paradise Resort",
+    purpose: "Resort booking management",
+    description: "Guests submit their stay dates through a validated booking form. Staff can search and sort reservations and move through paginated results in an admin dashboard.",
+    stack: "React · TypeScript · Tailwind CSS · Express · MongoDB",
+    links: [
+      { label: "Live demo", href: "https://resortparaside.vercel.app/" },
+      { label: "Backend", href: "https://paradiseresort.onrender.com/" },
+    ],
+  },
+  {
+    name: "Speedo",
+    purpose: "Travel speed visualizer",
+    description: "Speedo takes GPS coordinates from a CSV file and maps speed along the route, showing where a journey sped up or slowed down.",
+    stack: "GPS data · CSV",
+    links: [{ label: "Live demo", href: "https://speedo-navy.vercel.app/" }],
+  },
+]
 
 export default function Projects() {
-  const projects = [
-    {
-      title: "Justice Hub – Legal Consultancy Booking Platform",
-      description:
-        "A full-stack legal consultancy platform enabling clients to book lawyers with role-based access, secure authentication, and real-time communication. Built using Clean Architecture principles for scalability and maintainability.",
-      tags: ["MERN", "Clean Architecture", "JWT", "Google OAuth", "WebSocket"],
-      codeLink: "https://github.com/Ansar1503/Justice-Hub-Server",
-      liveLink: "https://justiceui2.vercel.app/",
-    },
-    {
-      title: "Bagify – E-Commerce Platform for Bag Sales",
-      description:
-        "A complete e-commerce application featuring cart, wishlist, orders, refunds, coupons, and admin dashboards. Includes multiple payment options and analytics-driven sales insights.",
-      tags: ["Node.js", "MongoDB", "AWS", "Razorpay", "E-Commerce"],
-      codeLink: "https://github.com/Ansar1503/Bagify",
-      liveLink: null,
-    },
-    {
-      title: "Paradise Resort – Booking Management System",
-      description:
-        "A full-stack resort booking platform with end-to-end booking flow, admin management, search, sorting, pagination, and robust validation using Zod.",
-      tags: ["React", "TypeScript", "Express", "MongoDB", "Zod"],
-      codeLink: "https://github.com/Ansar1503",
-      liveLink: "https://resortparaside.vercel.app/",
-    },
-    {
-      title: "CineTrack – Movie & TV Show Tracker",
-      description:
-        "A MERN application to browse, track, and manage favourite movies and TV shows with API-driven search and a modern responsive UI.",
-      tags: ["MERN", "API Integration", "Authentication"],
-      codeLink: "https://github.com/Ansar1503/CineTrack",
-      liveLink: null,
-    },
-    {
-      title: "User Management System",
-      description:
-        "A role-based user management system with authentication, authorization, admin controls, and secure API access.",
-      tags: ["RBAC", "JWT", "Node.js", "MongoDB"],
-      codeLink: "https://github.com/Ansar1503/user_management_backend",
-      liveLink: null,
-    },
-    {
-      title: "OLX Clone",
-      description:
-        "A classified ads platform inspired by OLX with product listings, user authentication, and real-time interactions.",
-      tags: ["React", "Node.js", "MongoDB"],
-      codeLink: "https://github.com/Ansar1503/OLX-clone-React",
-      liveLink: null,
-    },
-    {
-      title: "Netflix Clone",
-      description:
-        "A Netflix-inspired UI with movie browsing, dynamic content loading, and responsive design.",
-      tags: ["React", "API Integration", "UI/UX"],
-      codeLink: "https://github.com/Ansar1503/Netflix-Clone-React",
-      liveLink: null,
-    },
-  ];
-
   return (
-    <section id="projects" className="py-20">
-      <div className="container px-4 md:px-6 mx-auto">
-        <div className="space-y-12">
-          <div className="space-y-4 text-center">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-              Projects
-            </h2>
-            <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              A selection of my personal and professional projects
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
-            {projects.map((project, index) => (
-              <div key={index} className="project-card">
-                <Card className="overflow-hidden h-full flex flex-col">
-                  <CardContent className="project-content flex-1 flex flex-col p-5">
-                    <h3 className="text-lg font-bold">{project.title}</h3>
-                    <p className="text-sm text-muted-foreground mt-2 flex-1">
-                      {project.description}
-                    </p>
-                    <div className="project-tags mt-3">
-                      {project.tags.slice(0, 3).map((tag, i) => (
-                        <span key={i} className="project-tag">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="project-links mt-4">
-                      <Button size="sm" variant="outline" asChild>
-                        <Link
-                          href={project.codeLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <Github className="mr-1 h-4 w-4" /> Code
-                        </Link>
-                      </Button>
-                      {project.liveLink && (
-                        <Button size="sm" variant="outline" asChild>
-                          <Link
-                            href={project.liveLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <ExternalLink className="mr-1 h-4 w-4" /> Live
-                          </Link>
-                        </Button>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
+    <section id="projects" className="container mx-auto max-w-6xl px-4 py-20">
+      <h2 className="mb-10 text-3xl font-bold tracking-tight sm:text-5xl">Selected projects</h2>
+      <div className="grid gap-5 md:grid-cols-2">
+        {projects.map((project, index) => (
+          <Card key={project.name} className={index === 0 ? "border-primary/50 bg-primary/5 md:col-span-2" : ""}>
+            <CardContent className="flex h-full flex-col items-start gap-3 p-6 md:p-8">
+              <p className="text-sm text-muted-foreground">{project.purpose}</p>
+              <h3 className="text-2xl font-bold">{project.name}</h3>
+              <p className="max-w-3xl leading-relaxed">{project.description}</p>
+              <p className="mb-3 text-sm text-muted-foreground">{project.stack}</p>
+              <div className="mt-auto flex flex-wrap gap-5">
+                {project.links.map(link => (
+                  <a key={link.href} href={link.href} aria-label={project.name + " " + link.label}
+                     target="_blank" rel="noopener noreferrer"
+                     className="inline-flex items-center gap-1 font-medium underline underline-offset-4">
+                    {link.label}<ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                ))}
               </div>
-            ))}
-          </div>
-
-          {/* Include Open Source section directly under Projects */}
-          {/* <div className="mt-20">
-              <OpenSource />
-            </div> */}
-        </div>
+            </CardContent>
+          </Card>
+        ))}
       </div>
     </section>
-  );
+  )
 }

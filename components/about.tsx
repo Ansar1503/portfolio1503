@@ -3,30 +3,10 @@ import { Code2, Globe, Server, Users } from "lucide-react";
 
 export default function About() {
   const features = [
-    {
-      icon: <Code2 className="h-10 w-10 text-primary" />,
-      title: "MERN & Full Stack Development",
-      description:
-        "Building end-to-end web applications using MongoDB, Express, React, Next.js, and Node.js with clean, maintainable code.",
-    },
-    {
-      icon: <Server className="h-10 w-10 text-primary" />,
-      title: "Backend & System Design",
-      description:
-        "Designing scalable APIs, authentication systems, and backend architectures following Clean Architecture and SOLID principles.",
-    },
-    {
-      icon: <Users className="h-10 w-10 text-primary" />,
-      title: "Real-World Problem Solving",
-      description:
-        "Experience working on production-level features like payments, role-based access, booking systems, and real-time communication.",
-    },
-    {
-      icon: <Globe className="h-10 w-10 text-primary" />,
-      title: "Modern Web Practices",
-      description:
-        "Focused on performance, security, and user experience using modern tooling, best practices, and industry standards.",
-    },
+    { icon: <Code2 />, title: "Frontend", description: "React, TypeScript, Redux Toolkit, TanStack Query, Tailwind CSS and shadcn/ui." },
+    { icon: <Server />, title: "Backend and data", description: "Node.js, Express, MongoDB, Mongoose and Redis. I use JWT and role checks to control access to APIs." },
+    { icon: <Users />, title: "Real-time features", description: "Socket.IO for chat, notifications and streaming microphone audio. Gemini Live API for speech-to-text." },
+    { icon: <Globe />, title: "Deployment", description: "AWS EC2 and S3 for Bagify, plus experience deploying apps with Nginx, Vercel and Render." },
   ];
 
   return (
@@ -39,19 +19,10 @@ export default function About() {
                 About Me
               </h2>
               <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                I am a MERN Stack and Full Stack Developer who enjoys building
-                scalable, secure, and production-ready web applications using
-                modern JavaScript technologies.
-              </p>
-            </div>
-
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed">
-                I have hands-on experience developing full-stack applications
-                from scratch — from database design and backend APIs to
-                responsive frontend interfaces. I focus on writing clean,
-                maintainable code and structuring projects in a way that is easy
-                to scale and extend over time.
+                I’m a developer from Kodungallur, Thrissur. After studying commerce
+                and computer applications, I trained in MERN development at Brototype.
+                I especially enjoy working out what should happen when two people book
+                the same slot or a customer retries a payment.
               </p>
             </div>
 
